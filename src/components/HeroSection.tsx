@@ -1,5 +1,3 @@
-// src/components/HeroSection.tsx
-
 import { Box, Button, Stack, Text, Title, Image, Grid } from "@mantine/core";
 
 const HeroSection = () => {
@@ -33,7 +31,11 @@ const HeroSection = () => {
               Discover a smarter way to manage HR, payroll, benefits, and recruitment with AI-backed solutions tailored for growing businesses.
             </Text>
 
-            <ul data-aos="fade-up" data-aos-delay="300" style={{ paddingLeft: "20px", margin: 0 }}>
+            <ul
+              data-aos="fade-up"
+              data-aos-delay="300"
+              style={{ paddingLeft: "20px", margin: 0 }}
+            >
               <li>✅ Smart attendance with geo-fencing</li>
               <li>✅ AI-powered resume scoring</li>
               <li>✅ Auto payroll & compliance</li>
@@ -53,7 +55,12 @@ const HeroSection = () => {
         </Grid.Col>
 
         {/* Right Side: Image */}
-        <Grid.Col span={{ base: 12, md: 6 }} data-aos="fade-left" style={{ textAlign: "center" }}>
+        <Grid.Col
+          span={{ base: 12, md: 6 }}
+          data-aos="fade-left"
+          data-aos-delay="500"
+          style={{ textAlign: "center" }}
+        >
           <Image
             src="/hero-illustration.png"
             alt="HR app on mobile phone"

@@ -19,20 +19,22 @@ const WhyRashriSection = () => {
       id="why-rashri"
     >
       <Stack gap="lg" align="center">
-        <Title order={2} fw={700} mb={20} data-aos="fade-up">
+        <Title order={2} fw={700} mb={20} data-aos="fade-up" data-aos-duration="600">
           Why Choose Rashri HR?
         </Title>
 
-        <Text size="lg" c="dimmed" maw={600} style={{ textAlign: "center" }} data-aos="fade-up" data-aos-delay="100">
+        <Text
+          size="lg"
+          c="dimmed"
+          maw={600}
+          style={{ textAlign: "center" }}
+          data-aos="fade-up"
+          data-aos-delay="100"
+        >
           We’re reimagining HR for businesses that want more than just software — they want strategic transformation.
         </Text>
 
-        <List
-          spacing="lg"
-          size="md"
-          icon={<IconCheck size={20} color="teal" />}
-          style={{ maxWidth: 600 }}
-        >
+        <List spacing="lg" size="md" icon={<IconCheck size={20} color="teal" />} style={{ maxWidth: 600 }}>
           {features.map((item, index) => (
             <List.Item key={index} data-aos="zoom-in" data-aos-delay={200 + index * 100}>
               {item}

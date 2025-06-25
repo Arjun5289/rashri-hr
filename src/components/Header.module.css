@@ -1,98 +1,103 @@
 .headerContainer {
-    position: sticky;
-    top: 0;
-    z-index: 50;
-    background: white;
-    padding: 0.5rem 1rem;
-    border-bottom: 1px solid #eaeaea;
-    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
-  }
-  
-  .headerInner {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    max-width: 1280px;
-    margin: 0 auto;
-  }
-  
-  .logo {
-    width: 140px;
-    height: auto;
-    cursor: pointer;
-    transition: transform 0.2s ease-in-out;
-  }
-  .logo:hover {
-    transform: scale(1.05);
-  }
-  
-  /* NavLinks container for desktop */
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+  background: white;
+  padding: 0.25rem 1rem; /* Reduced padding for smaller header */
+  border-bottom: 1px solid #eaeaea;
+  box-shadow: 0px 1px 3px rgba(0, 0, 0, 0.1);
+  transition: top 0.3s ease, padding 0.3s ease;
+}
+
+.headerInner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  max-width: 1280px;
+  margin: 0 auto;
+}
+
+.logo {
+  width: 100px; /* Reduced for smaller header */
+  height: auto;
+  cursor: pointer;
+  transition: transform 0.2s ease-in-out;
+}
+
+.logo:hover {
+  transform: scale(1.03);
+}
+
+/* NavLinks container for desktop */
+.navLinks {
+  display: flex;
+  align-items: center;
+  gap: 1.25rem; /* Slightly reduced spacing */
+  transition: all 0.3s ease;
+}
+
+/* Individual links */
+.navLink {
+  font-size: 14px; /* Reduced font-size for a cleaner look */
+  text-decoration: none;
+  color: #333;
+  font-weight: 500;
+  position: relative;
+  padding: 0.25rem 0;
+  transition: color 0.2s ease;
+}
+
+.navLink:hover {
+  color: #0070f3;
+}
+
+.navLink::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  width: 0%;
+  height: 2px;
+  background: #0070f3;
+  transition: width 0.3s;
+}
+
+.navLink:hover::after {
+  width: 100%;
+}
+
+/* Burger is hidden on desktop */
+.burger {
+  display: none;
+}
+
+/* Mobile styles */
+@media (max-width: 768px) {
   .navLinks {
-    display: flex;
+    position: absolute;
+    top: 100%;
+    left: 0;
+    right: 0;
+    background: white;
+    flex-direction: column;
     align-items: center;
-    gap: 1.5rem;
+    padding: 1rem;
+    gap: 1rem;
+    opacity: 0;
+    pointer-events: none;
+    transform: translateY(-1rem);
+    box-shadow: 0px 4px 12px rgba(0, 0, 0, 0.1);
     transition: all 0.3s ease;
   }
-  
-  /* Individual links */
-  .navLink {
-    text-decoration: none;
-    color: #333;
-    font-weight: 500;
-    position: relative;
-    padding: 0.25rem 0;
-    transition: color 0.2s ease;
+
+  .navLinks.showMobile {
+    opacity: 1;
+    pointer-events: auto;
+    transform: translateY(0);
   }
-  .navLink:hover {
-    color: #0070f3;
-  }
-  .navLink::after {
-    content: '';
-    position: absolute;
-    left: 0;
-    bottom: 0;
-    width: 0%;
-    height: 2px;
-    background: #0070f3;
-    transition: width 0.3s;
-  }
-  .navLink:hover::after {
-    width: 100%;
-  }
-  
-  /* Burger is hidden on desktop */
+
   .burger {
-    display: none;
+    display: block;
+    cursor: pointer;
   }
-  
-  /* Mobile styles */
-  @media (max-width: 768px) {
-    .navLinks {
-      position: absolute;
-      top: 100%;
-      left: 0;
-      right: 0;
-      background: white;
-      flex-direction: column;
-      align-items: center;
-      padding: 1rem;
-      gap: 1rem;
-      opacity: 0;
-      pointer-events: none;
-      transform: translateY(-1rem);
-      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
-      transition: all 0.3s ease;
-    }
-  
-    .navLinks.showMobile {
-      opacity: 1;
-      pointer-events: auto;
-      transform: translateY(0);
-    }
-  
-    .burger {
-      display: block;
-      cursor: pointer;
-    }
-  }
-  
+}

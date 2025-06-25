@@ -5,16 +5,14 @@ const CTASection = () => {
     <Box
       py={100}
       px="md"
-      style={{ backgroundColor: "#F7F9FC", textAlign: "center" }}
+      style={{
+        background: "linear-gradient(135deg, #F7F9FC, #EAF3FF)",
+        textAlign: "center",
+      }}
       id="get-started"
     >
       <Stack gap="md" align="center">
-        <Title
-          order={2}
-          fw={700}
-          data-aos="fade-up"
-          data-aos-delay="0"
-        >
+        <Title order={2} fw={700} data-aos="fade-up" data-aos-duration="600">
           Ready to Elevate Your HR?
         </Title>
 
@@ -26,17 +24,24 @@ const CTASection = () => {
           data-aos="fade-up"
           data-aos-delay="100"
         >
-          Join growing companies who trust Rashri HR to automate, scale, and empower their workforce.
+          Join growing companies that trust Rashri HR to streamline, scale, and empower their workforce.
         </Text>
 
         <Button
           size="lg"
           radius="xl"
-          mt="md"
           variant="gradient"
           gradient={{ from: "teal", to: "cyan", deg: 90 }}
           data-aos="zoom-in"
           data-aos-delay="200"
+          styles={{
+            root: {
+              transition: "all 0.3s ease",
+              "&:hover": {
+                transform: "scale(1.07)",
+              },
+            },
+          }}
         >
           Get Started Now
         </Button>
