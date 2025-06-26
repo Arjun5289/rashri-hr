@@ -1,42 +1,53 @@
 import { useState } from "react";
-import { Box, Button, Stack, TextInput, Textarea, Text, Alert, Card, Paper, Center } from "@mantine/core";
+import {
+  Box,
+  Button,
+  Stack,
+  TextInput,
+  Textarea,
+  Text,
+  Alert,
+  Card,
+} from "@mantine/core";
 
 const ContactPage = () => {
-  const [name, setName] = useState("");
-  const [email, setEmail] = useState("");
-  const [message, setMessage] = useState("");
-  const [status, setStatus] = useState<{ error?: string; success?: string }>({});
+  const [name, setName] = useState(""); 
+  const [email, setEmail] = useState(""); 
+  const [message, setMessage] = useState(""); 
+  const [status, setStatus] = useState<{ error?: string; success?: string }>(
+    {}
+  );
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     setStatus({}); // Reset status
     try {
-      const response = await fetch("https://rashri-hr-backend.onrender.com/api/contact", {
+      const response = await fetch("/api/contact", {
         method: "POST",
         headers: {
           "Content-Type": "application/json",
-        },
+        }, 
         body: JSON.stringify({ name, email, message }),
       });
       const result = await response.json();
 
       if (response.ok) {
-        setStatus({ success: result.message });
+        setStatus({ success: result.message }); 
         setName("");
         setEmail("");
         setMessage("");
       } else {
-        setStatus({ error: result.error || "Something went wrong" });
+        setStatus({ error: result.error || "Something went wrong" }); 
       }
     } catch (error) {
-      setStatus({ error: "Unable to send message. Try again later." });
+      setStatus({ error: "Unable to send message. Try again later." }); 
     }
   };
 
   return (
     <Box
       style={{
-        paddingTop: "80px", // Adjust based on your fixed header height
+        paddingTop: "80px",
         paddingBottom: "40px",
         display: "flex",
         justifyContent: "center",
@@ -44,11 +55,15 @@ const ContactPage = () => {
         minHeight: "100vh",
       }}
     >
-      <Card shadow="sm" padding="xl" radius="md" style={{ width: "100%", maxWidth: 600 }}>
-      <Text style={{ textAlign: "center", marginBottom: 20 }} fw={700} size="xl">
-        Contact Us
-      </Text>
-
+      <Card
+        shadow="sm"
+        padding="xl"
+        radius="md"
+        style={{ width: "100%", maxWidth: 600 }}
+      >
+        <Text style={{ textAlign: "center", marginBottom: 20 }} fw={700} size="xl">
+          Contact Us
+        </Text>
 
         {status.success && <Alert color="green">{status.success}</Alert>}
         {status.error && <Alert color="red">{status.error}</Alert>}
@@ -89,8 +104,12 @@ const ContactPage = () => {
                 backgroundColor: "#1E40AF",
                 transition: "background-color 0.3s",
               }}
-              onMouseEnter={(e) => e.currentTarget.style.backgroundColor = "#3B82F6"}
-              onMouseLeave={(e) => e.currentTarget.style.backgroundColor = "#1E40AF"}
+              onMouseEnter={(e) =>
+                (e.currentTarget.style.backgroundColor = "#3B82F6")
+              }
+              onMouseLeave={(e) =>
+                (e.currentTarget.style.backgroundColor = "#1E40AF")
+              }
             >
               Send Message
             </Button>
