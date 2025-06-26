@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { Box, Button, Stack, TextInput, Textarea, Text, Alert } from "@mantine/core";
+import { Box, Button, Stack, TextInput, Textarea, Text, Alert, Card, Paper, Center } from "@mantine/core";
 
 const ContactPage = () => {
   const [name, setName] = useState("");
@@ -11,7 +11,7 @@ const ContactPage = () => {
     e.preventDefault();
     setStatus({}); // Reset status
     try {
-      const response = await fetch("http://localhost:5001/api/contact", {
+      const response = await fetch("https://rashri-hr-backend.onrender.com/api/contact", {
         method: "POST",
         headers: {
           "Content-Type": "application/json",
@@ -34,57 +34,69 @@ const ContactPage = () => {
   };
 
   return (
-   <Box
+    <Box
       style={{
-        paddingTop: "80px", // ✅ Adjust based on your fixed header height
+        paddingTop: "80px", // Adjust based on your fixed header height
         paddingBottom: "40px",
+        display: "flex",
+        justifyContent: "center",
+        alignItems: "center",
+        minHeight: "100vh",
       }}
     >
-      <Stack gap="md" align="stretch">
-      <Text style={{ textAlign: "center" }} fw={700} size="xl">
-       Contact Us
+      <Card shadow="sm" padding="xl" radius="md" style={{ width: "100%", maxWidth: 600 }}>
+      <Text style={{ textAlign: "center", marginBottom: 20 }} fw={700} size="xl">
+        Contact Us
       </Text>
+
+
         {status.success && <Alert color="green">{status.success}</Alert>}
         {status.error && <Alert color="red">{status.error}</Alert>}
 
         <form onSubmit={handleSubmit}>
-          <TextInput
-            required
-            label="Name"
-            value={name}
-            onChange={(e) => setName(e.currentTarget.value)}
-            placeholder="Enter your name"
-          />
-          <TextInput
-            required
-            label="Email"
-            value={email}
-            onChange={(e) => setEmail(e.currentTarget.value)}
-            placeholder="Enter your email"
-            mt="md"
-            type="email"
-          />
-          <Textarea
-            required
-            label="Message"
-            value={message}
-            onChange={(e) => setMessage(e.currentTarget.value)}
-            placeholder="Enter your message"
-            mt="md"
-            minRows={4}
-          />
-          <Button
-            mt="lg"
-            radius="md"
-            size="md"
-            color="blue"
-            fullWidth
-            type="submit"
-          >
-            Send Message
-          </Button>
+          <Stack gap="md">
+            <TextInput
+              required
+              label="Name"
+              value={name}
+              onChange={(e) => setName(e.currentTarget.value)}
+              placeholder="Enter your name"
+            />
+            <TextInput
+              required
+              label="Email"
+              value={email}
+              onChange={(e) => setEmail(e.currentTarget.value)}
+              placeholder="Enter your email"
+              type="email"
+            />
+            <Textarea
+              required
+              label="Message"
+              value={message}
+              onChange={(e) => setMessage(e.currentTarget.value)}
+              placeholder="Enter your message"
+              minRows={4}
+            />
+            <Button
+              mt="lg"
+              radius="md"
+              size="md"
+              color="blue"
+              fullWidth
+              type="submit"
+              style={{
+                backgroundColor: "#1E40AF",
+                transition: "background-color 0.3s",
+              }}
+              onMouseEnter={(e) => e.currentTarget.style.backgroundColor = "#3B82F6"}
+              onMouseLeave={(e) => e.currentTarget.style.backgroundColor = "#1E40AF"}
+            >
+              Send Message
+            </Button>
+          </Stack>
         </form>
-      </Stack>
+      </Card>
     </Box>
   );
 };

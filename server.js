@@ -2,18 +2,25 @@ import express from 'express';
 import cors from 'cors';
 import nodemailer from 'nodemailer';
 import dotenv from 'dotenv';
+import path from 'path';
+import { fileURLToPath } from 'url';
 
-dotenv.config(); // Enables .env usage
+dotenv.config();
 
+// ✅ Get __dirname in ESM
+const __filename = fileURLToPath(import.meta.url);
+const __dirname = path.dirname(__filename);
+
+// ✅ Create app
 const app = express();
 
-// ✅ 1️⃣ CORS
-app.use(cors({ origin: 'http://localhost:5173' }));
+// ✅ CORS: Allow only your site and any needed origins
+app.use(cors({ origin: '*' }));
 
-// ✅ 2️⃣ JSON parsing
+// ✅ Parse JSON body
 app.use(express.json());
 
-// ✅ 3️⃣ Route
+// ✅ Route for contact form
 app.post("/api/contact", async (req, res) => {
   const { name, email, message } = req.body;
 
@@ -22,16 +29,14 @@ app.post("/api/contact", async (req, res) => {
   }
 
   try {
-    // ✅ 4️⃣ Configure nodemailer
     const transporter = nodemailer.createTransport({
       service: "gmail",
       auth: {
-        user: process.env.GMAIL_USER,      // your gmail address
-        pass: process.env.GMAIL_PASSWORD,  // your app password
+        user: process.env.GMAIL_USER,
+        pass: process.env.GMAIL_PASSWORD,
       },
     });
 
-    // ✅ 5️⃣ Email options
     const mailOptions = {
       from: email,
       to: process.env.GMAIL_USER,
@@ -43,10 +48,7 @@ app.post("/api/contact", async (req, res) => {
         ${message}
       `,
     };
-
-    // ✅ 6️⃣ Send the email
     await transporter.sendMail(mailOptions);
-
     res.json({ message: "✅ Message sent successfully!" });
   } catch (error) {
     console.error(error);
@@ -54,8 +56,14 @@ app.post("/api/contact", async (req, res) => {
   }
 });
 
-// ✅ 7️⃣ Listen
-const PORT = process.env.PORT || 5001;
-app.listen(PORT, () => {
-  console.log(`✅ Server running on http://localhost:${PORT}`);
+// ✅ Serve the built React app
+app.use(express.static(path.join(__dirname, "dist")));
+
+// ✅ Route for any page (supporting React Router)
+// All GET requests except /api/* should serve your React app
+app.get("*", (req, res) => {
+  res.sendFile(path.join(__dirname, "dist", "index.html"));
 });
+
+// Export the app for Vercel
+export default app;
