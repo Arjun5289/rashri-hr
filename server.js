@@ -7,20 +7,18 @@ import { fileURLToPath } from 'url';
 
 dotenv.config();
 
-// ✅ Get __dirname in ESM
+// Get __dirname for ESM
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
 
 // ✅ Create app
 const app = express();
 
-// ✅ CORS: Allow only your site and any needed origins
+// ✅ Middlewares
 app.use(cors({ origin: '*' }));
-
-// ✅ Parse JSON body
 app.use(express.json());
 
-// ✅ Route for contact form
+// ✅ Route
 app.post("/api/contact", async (req, res) => {
   const { name, email, message } = req.body;
 
@@ -36,7 +34,6 @@ app.post("/api/contact", async (req, res) => {
         pass: process.env.GMAIL_PASSWORD,
       },
     });
-
     const mailOptions = {
       from: email,
       to: process.env.GMAIL_USER,
@@ -58,12 +55,9 @@ app.post("/api/contact", async (req, res) => {
 
 // ✅ Serve the built React app
 app.use(express.static(path.join(__dirname, "dist")));
-
-// ✅ Route for any page (supporting React Router)
-// All GET requests except /api/* should serve your React app
 app.get("*", (req, res) => {
   res.sendFile(path.join(__dirname, "dist", "index.html"));
 });
 
-// Export the app for Vercel
+// ⚡️ Export app for Vercel
 export default app;
