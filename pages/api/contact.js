@@ -19,14 +19,12 @@ export default async function handler(req, res) {
         pass: process.env.GMAIL_PASSWORD,
       },
     });
-    const mailOptions = {
+    await transporter.sendMail({
       from: email,
       to: process.env.GMAIL_USER,
       subject: `New Contact Form Submission from ${name}`,
       text: `Name: ${name}\nEmail: ${email}\nMessage:\n${message}`
-    };
-    await transporter.sendMail(mailOptions);
-
+    });
     res.json({ message: "✅ Message sent successfully!" });
   } catch (error) {
     console.error(error);
