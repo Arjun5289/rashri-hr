@@ -1,12 +1,15 @@
 {
   "$schema": "https://openapi.vercel.sh/vercel.json",
+  "redirects": [
+    { "source": "/vite.svg", "destination": "/favicon-96.png", "permanent": true }
+  ],
   "rewrites": [
-    { "source": "/about", "destination": "/index.html" },
-    { "source": "/about-owner", "destination": "/index.html" },
-    { "source": "/services", "destination": "/index.html" },
-    { "source": "/careers", "destination": "/index.html" },
-    { "source": "/team", "destination": "/index.html" },
-    { "source": "/fora-hr", "destination": "/index.html" },
-    { "source": "/contact", "destination": "/index.html" }
+    { "source": "/about", "destination": "/about/index.html" },
+    { "source": "/about-owner", "destination": "/about-owner/index.html" },
+    { "source": "/services", "destination": "/services/index.html" },
+    { "source": "/careers", "destination": "/careers/index.html" },
+    { "source": "/team", "destination": "/team/index.html" },
+    { "source": "/fora-hr", "destination": "/fora-hr/index.html" },
+    { "source": "/contact", "destination": "/contact/index.html" }
   ]
 }

@@ -8,6 +8,7 @@ import {
 } from "@tabler/icons-react";
 import logo from "./assets/rashri-logo.png";
 import MotionSystem from "./MotionSystem";
+import { seoForPath, SITE_NAME, SHARE_IMAGE, organizationData } from "./seo";
 import "./premium.css";
 
 const emailAddress = "Anusha.ganapathy@rashri-hr.com";
@@ -83,7 +84,7 @@ function Footer() {
           <Link to="/contact">Contact us</Link><a href={`mailto:${emailAddress}`}>Email our team <IconArrowUpRight size={14}/></a><a href="https://www.forahr.com" target="_blank" rel="noreferrer">Visit FORA HR <IconArrowUpRight size={14}/></a>
         </div>
       </div>
-      <div className="shell footer-bottom"><span>© {new Date().getFullYear()} Rashri HR Consultancy &amp; Services Pvt. Ltd.</span><span>India · Human Resources &amp; Technology</span></div>
+      <div className="shell footer-bottom"><span suppressHydrationWarning>© {new Date().getFullYear()} Rashri HR Consultancy &amp; Services Pvt. Ltd.</span><span>India · Human Resources &amp; Technology</span></div>
     </footer>
   );
 }
@@ -213,7 +214,37 @@ function NotFound() {
 
 function ScrollToTop() {
   const { pathname } = useLocation();
-  useEffect(() => { window.scrollTo(0,0); const title = pathname === "/" ? "Rashri HR | HR Consultancy & People Operations" : `${pathname.slice(1).replace(/-/g, " ").replace(/\b\w/g, c => c.toUpperCase())} | Rashri HR`; document.title = title; },[pathname]);
+  useEffect(() => {
+    window.scrollTo(0, 0);
+    const meta = seoForPath(pathname);
+    document.title = meta.title;
+    const updateMeta = (key: "name" | "property", value: string, content: string) => {
+      let tag = document.head.querySelector<HTMLMetaElement>(`meta[${key}="${value}"]`);
+      if (!tag) { tag = document.createElement("meta"); tag.setAttribute(key, value); document.head.append(tag); }
+      tag.content = content;
+    };
+    updateMeta("name", "description", meta.description);
+    updateMeta("name", "robots", meta.indexable ? "index, follow" : "noindex, follow");
+    updateMeta("property", "og:title", meta.title);
+    updateMeta("property", "og:description", meta.description);
+    updateMeta("property", "og:url", meta.canonical);
+    updateMeta("property", "og:site_name", SITE_NAME);
+    updateMeta("property", "og:image", SHARE_IMAGE);
+    updateMeta("name", "twitter:title", meta.title);
+    updateMeta("name", "twitter:description", meta.description);
+    updateMeta("name", "twitter:image", SHARE_IMAGE);
+    let canonical = document.head.querySelector<HTMLLinkElement>('link[rel="canonical"]');
+    if (!canonical) { canonical = document.createElement("link"); canonical.rel = "canonical"; document.head.append(canonical); }
+    canonical.href = meta.canonical;
+    const existing = document.getElementById("rashri-structured-data");
+    if (pathname === "/") {
+      const script = existing ?? document.createElement("script");
+      script.id = "rashri-structured-data";
+      script.setAttribute("type", "application/ld+json");
+      script.textContent = JSON.stringify(organizationData);
+      if (!existing) document.head.append(script);
+    } else existing?.remove();
+  }, [pathname]);
   return null;
 }
 
