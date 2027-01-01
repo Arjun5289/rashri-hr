@@ -223,3 +223,135 @@ p{color:var(--muted)}
   .contact-card{padding:22px}.contact-card h2{font-size:25px}.contact-email{padding:12px;gap:7px}.contact-email strong{font-size:12px}
 }
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;transition:none!important;animation:none!important}}
+
+/* Brand design system — 12 columns / 8 tablet / 4 mobile. All tonal
+   variations derive from one brand accent; navy is the neutral ink. */
+:root{
+  --grid-columns:12;--grid-gap:24px;
+  --type-display:clamp(3.3rem,5.7vw,5.15rem);
+  --type-page:clamp(2.75rem,5.3vw,4.5rem);
+  --type-h2:clamp(2.15rem,3.7vw,3.4rem);
+  --type-h3:clamp(1.2rem,1.7vw,1.45rem);
+  --type-lead:1.125rem;--type-body:1rem;--type-small:.875rem;--type-caption:.75rem;--type-label:.6875rem;
+  --space-section:clamp(4rem,7vw,6.5rem);
+  --motion-ease:cubic-bezier(.2,.72,.22,1);--motion-short:180ms;--motion-medium:360ms;--motion-reveal:660ms;
+  --scroll-progress:0;--hero-shift:0px;--hero-rotation:0deg;
+}
+.header-inner,.hero-layout,.section-intro,.philosophy-layout,.about-layout,.contact-layout,.tech-panel,.footer-main{
+  display:grid;grid-template-columns:repeat(var(--grid-columns),minmax(0,1fr));column-gap:var(--grid-gap)
+}
+.header-inner>.brand{grid-column:span 3;justify-self:start}
+.header-inner>.desktop-nav{grid-column:span 7}
+.header-inner>.header-cta{grid-column:span 2;justify-self:end}
+.hero-content,.hero-art{grid-column:span 6;min-width:0}
+.hero-content{padding-right:clamp(0px,2vw,32px)}
+.hero-art{width:100%;max-height:575px}
+.section-intro>div{grid-column:span 7}
+.section-intro>p{grid-column:span 5;justify-self:end}
+.philosophy-layout>div:first-child{grid-column:span 5}
+.philosophy-layout>.principles{grid-column:span 7}
+.about-layout>*,.contact-layout>*{min-width:0}
+.about-layout>div:first-child,.contact-layout>div:first-child{grid-column:span 5}
+.about-layout>div:last-child,.contact-layout>div:last-child{grid-column:span 7}
+.about-layout .about-copy,.contact-layout .contact-card{padding-left:0}
+.tech-panel>div{grid-column:span 6;min-width:0}
+.footer-intro{grid-column:span 6}
+.footer-column{grid-column:span 3}
+.service-grid{grid-template-columns:repeat(var(--grid-columns),minmax(0,1fr))}
+.service-card{grid-column:span 4;min-width:0}
+.signature-inner{grid-template-columns:repeat(12,minmax(0,1fr))}
+.signature-inner>div{grid-column:span 4}
+.section{padding-block:var(--space-section)}
+.hero h1{font-size:var(--type-display)}
+.page-hero h1{font-size:var(--type-page)}
+.section-intro h2,.philosophy h2,.about-copy h2,.cta-inner h2,.tech-panel h2{font-size:var(--type-h2)}
+.service-card h3,.principles h3{font-size:var(--type-h3)}
+.hero-content>p,.page-hero p{font-size:var(--type-lead)}
+.section-intro p,.about-copy p,.tech-panel p,.cta-inner p{font-size:var(--type-body)}
+.service-card p,.footer-column a,.footer-intro p{font-size:var(--type-small)}
+.hero-proof,.signature-inner small{font-size:var(--type-caption)}
+.eyebrow{font-size:var(--type-label)}
+.tech-top i{background:#e6a2aa}
+.form-status--success{background:#f1f4f7;color:var(--ink);border-color:#c8d2df}
+
+/* Read progress and scroll-linked art: no layout measurements on scroll
+   except the one batched progress calculation, no endless animation loop. */
+.scroll-progress{position:absolute;left:0;right:0;bottom:-1px;height:3px;pointer-events:none;overflow:hidden}
+.scroll-progress>span{display:block;width:100%;height:100%;background:var(--rust);transform:scaleX(var(--scroll-progress));transform-origin:left center}
+.orbit-art{transform:translate3d(0,var(--hero-shift),0) rotate(var(--hero-rotation));transform-origin:center center;will-change:transform}
+
+/* One-time, sequenced entrances. Motion is progressive, never required
+   to read content; focus and reduced motion override pending reveals. */
+@keyframes enter-rise{
+  from{opacity:0;transform:translate3d(0,13px,0)}
+  to{opacity:1;transform:translate3d(0,0,0)}
+}
+@media(prefers-reduced-motion:no-preference){
+  [data-enter="group"]>*{animation:enter-rise var(--motion-reveal) var(--motion-ease) both}
+  [data-enter="group"]>*:nth-child(2){animation-delay:70ms}
+  [data-enter="group"]>*:nth-child(3){animation-delay:140ms}
+  [data-enter="group"]>*:nth-child(4){animation-delay:210ms}
+  [data-enter="group"]>*:nth-child(5){animation-delay:280ms}
+  [data-enter="art"]{animation:enter-rise 850ms var(--motion-ease) 110ms both}
+  [data-reveal]{transition:opacity var(--motion-reveal) var(--motion-ease),transform var(--motion-reveal) var(--motion-ease);transition-delay:var(--reveal-delay,0ms)}
+  [data-reveal].reveal-pending{opacity:0;transform:translate3d(0,20px,0)}
+  [data-reveal].reveal-visible,[data-reveal]:focus-within{opacity:1;transform:translate3d(0,0,0)}
+  .service-card:nth-child(3n+2),.principles article:nth-child(2){--reveal-delay:80ms}
+  .service-card:nth-child(3n+3),.principles article:nth-child(3){--reveal-delay:160ms}
+  .contact-card,.about-layout>div:last-child{--reveal-delay:100ms}
+  .mobile-nav{animation:enter-rise var(--motion-short) var(--motion-ease) both}
+  .mobile-nav>a{animation:enter-rise 240ms var(--motion-ease) both}
+  .mobile-nav>a:nth-child(2){animation-delay:30ms}.mobile-nav>a:nth-child(3){animation-delay:60ms}.mobile-nav>a:nth-child(4){animation-delay:90ms}
+}
+/* Interaction details: discrete transitions, no faux-click affordances. */
+.button{transition:background var(--motion-short) var(--motion-ease),transform var(--motion-short) var(--motion-ease),box-shadow var(--motion-short) var(--motion-ease)}
+.button svg,.text-link svg,.contact-email>svg:last-child{transition:transform var(--motion-short) var(--motion-ease)}
+.button:active{transform:translateY(1px) scale(.985)}
+.button:disabled:active{transform:none}
+.desktop-nav a:after{content:"";position:absolute;left:0;right:0;bottom:8px;height:2px;background:var(--rust);transform:scaleX(0);transform-origin:left;transition:transform var(--motion-short) var(--motion-ease)}
+.desktop-nav a.active:after,.desktop-nav a:focus-visible:after{transform:scaleX(1)}
+.service-card{position:relative;transition:opacity var(--motion-reveal) var(--motion-ease) var(--reveal-delay,0ms),transform var(--motion-reveal) var(--motion-ease) var(--reveal-delay,0ms),background var(--motion-short) var(--motion-ease)}
+.service-card::after{content:"";position:absolute;top:0;left:0;right:0;height:2px;background:var(--rust);transform:scaleX(0);transform-origin:left;transition:transform var(--motion-medium) var(--motion-ease)}
+.service-icon{transition:background var(--motion-short) var(--motion-ease),color var(--motion-short) var(--motion-ease)}
+.menu-toggle{transition:background var(--motion-short) var(--motion-ease),border-color var(--motion-short) var(--motion-ease)}
+.menu-toggle:active{background:var(--soft-red);border-color:var(--rust)}
+.contact-card input,.contact-card textarea{transition:border-color var(--motion-short) var(--motion-ease),box-shadow var(--motion-short) var(--motion-ease)}
+.contact-card input:focus,.contact-card textarea:focus{box-shadow:0 0 0 4px #ac293817}
+.contact-email{transition:border-color var(--motion-short) var(--motion-ease),background var(--motion-short) var(--motion-ease)}
+@media(hover:hover) and (pointer:fine){
+  .button:hover{box-shadow:0 7px 18px #ac293828}
+  .button--light:hover{box-shadow:0 7px 18px #0d142c26}
+  .button:hover svg{transform:translate(3px,-2px)}
+  .desktop-nav a:hover:after{transform:scaleX(1)}
+  .service-card:hover:after{transform:scaleX(1)}
+  .service-card:hover .service-icon{background:var(--rust);color:white}
+  .contact-email:hover{background:#fff;border-color:var(--rust)}
+  .contact-email:hover>svg:last-child{transform:translate(2px,-2px)}
+}
+@media(max-width:1050px){:root{--grid-gap:20px}.hero-content{padding-right:0}.header-inner>.desktop-nav{gap:15px}}
+@media(max-width:900px){
+  :root{--grid-columns:8;--grid-gap:20px;--type-display:clamp(3.45rem,9vw,4.85rem);--type-page:clamp(2.65rem,7vw,3.8rem)}
+  .header-inner{display:flex}.header-inner>.desktop-nav,.header-inner>.header-cta{display:none}.menu-toggle{display:grid;place-items:center;width:43px;height:43px;background:var(--warm);border:1px solid var(--line);border-radius:4px;color:var(--ink)}
+  .mobile-nav{display:flex;flex-direction:column;gap:4px;background:white;border-top:1px solid var(--line);padding:12px 32px 22px;box-shadow:0 12px 20px #15223515}
+  .mobile-nav>a:not(.button){padding:11px 4px;color:var(--ink);font-weight:600;font-size:15px}.mobile-nav .active{color:var(--rust)!important}.mobile-nav .button{margin-top:4px;align-self:flex-start}
+  .hero-content,.hero-art,.section-intro>div,.section-intro>p,.philosophy-layout>div:first-child,.philosophy-layout>.principles,.about-layout>div:first-child,.about-layout>div:last-child,.contact-layout>div:first-child,.contact-layout>div:last-child,.tech-panel>div{grid-column:1/-1}
+  .hero-layout,.section-intro,.philosophy-layout,.about-layout,.contact-layout,.tech-panel{row-gap:26px}
+  .hero-art{aspect-ratio:1.35;max-height:510px;min-height:355px}
+  .section-intro>p{justify-self:start}
+  .footer-intro{grid-column:1/-1}.footer-column{grid-column:span 4}
+}
+@media(max-width:480px){
+  :root{--grid-columns:4;--grid-gap:14px;--type-display:clamp(2.6rem,12vw,3.55rem);--type-page:clamp(2.6rem,10.9vw,3.1rem);--type-h2:clamp(2.05rem,9vw,2.4rem);--type-h3:1.35rem;--type-lead:1rem;--space-section:3.75rem}
+  .mobile-nav{padding:10px 19px 19px}
+  .hero-art{aspect-ratio:1.08;min-height:320px}
+  .service-card,.footer-intro{grid-column:span 4}.footer-column{grid-column:span 2}
+  .signature-inner{grid-template-columns:repeat(4,minmax(0,1fr))}.signature-inner>div{grid-column:span 4}
+  .service-card:nth-child(n){--reveal-delay:0ms}
+}
+@media(prefers-reduced-motion:reduce){
+  [data-enter]>* ,[data-enter="art"],[data-reveal],.mobile-nav,.mobile-nav>a{opacity:1!important;transform:none!important;animation:none!important;transition:none!important}
+  .orbit-art{transform:none;will-change:auto}
+  .button:hover,.button:active,.button:hover svg,.text-link:hover svg,.contact-email:hover>svg:last-child{transform:none}
+}
+.contact-layout .contact-card{padding:33px}
+@media(max-width:480px){.contact-layout .contact-card{padding:22px}}

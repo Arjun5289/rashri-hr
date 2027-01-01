@@ -7,6 +7,7 @@ import {
   IconMenu2, IconShieldCheck, IconUsersGroup, IconX,
 } from "@tabler/icons-react";
 import logo from "./assets/rashri-logo.png";
+import MotionSystem from "./MotionSystem";
 import "./premium.css";
 
 const emailAddress = "anusha.ganapathy@forahr.com";
@@ -28,9 +29,9 @@ const nav = [
   { to: "/careers", label: "Careers" },
 ];
 
-function Brand({ footer = false }: { footer?: boolean }) {
+function Brand({ footer = false, onClick }: { footer?: boolean; onClick?: () => void }) {
   return (
-    <Link to="/" className={`brand ${footer ? "brand--footer" : ""}`} aria-label="Rashri HR home">
+    <Link to="/" className={`brand ${footer ? "brand--footer" : ""}`} aria-label="Rashri HR home" onClick={onClick}>
       <img src={logo} alt="" width={54} height={54} />
       <span className="brand-text"><strong>RASHRI<span> HR</span></strong><small>CONSULTANCY &amp; SERVICES</small></span>
     </Link>
@@ -48,7 +49,7 @@ function Header() {
   return (
     <header className="site-header">
       <div className="shell header-inner">
-        <Brand />
+        <Brand onClick={() => setOpen(false)} />
         <nav aria-label="Main navigation" className="desktop-nav">
           {nav.map(({ to, label }) => <NavLink key={to} to={to} end={to === "/"}>{label}</NavLink>)}
         </nav>
@@ -59,6 +60,7 @@ function Header() {
         {nav.map(({ to, label }) => <NavLink key={to} to={to} end={to === "/"} onClick={() => setOpen(false)}>{label}</NavLink>)}
         <Link className="button" to="/contact" onClick={() => setOpen(false)}>Let's talk <IconArrowUpRight size={17} /></Link>
       </nav>}
+      <div className="scroll-progress" aria-hidden="true"><span /></div>
       <span className="sr-only" aria-live="polite">{location.pathname === "/" ? "Home" : location.pathname.slice(1).replace(/-/g, " ")}</span>
     </header>
   );
@@ -92,7 +94,7 @@ function Eyebrow({ children, light = false }: { children: ReactNode; light?: boo
 
 function HeroArt() {
   return (
-    <div className="hero-art" aria-label="Illustration representing connected people, processes and technology" role="img">
+    <div className="hero-art" data-enter="art" aria-label="Illustration representing connected people, processes and technology" role="img">
       <div className="hero-art-grid" />
       <span className="art-kicker"><i /> THE RASHRI APPROACH</span>
       <svg className="orbit-art" viewBox="0 0 520 450" fill="none" aria-hidden="true">
@@ -122,13 +124,13 @@ function HeroArt() {
 }
 
 function CTABand() {
-  return <section className="cta-section"><div className="shell cta-inner"><div><Eyebrow light>LET'S GET STARTED</Eyebrow><h2>Let's build a stronger<br />people function.</h2><p>Tell us what your business needs. We'll start with a conversation.</p></div><Link className="button button--light" to="/contact">Talk to our team <IconArrowUpRight size={19}/></Link></div></section>;
+  return <section className="cta-section"><div className="shell cta-inner" data-reveal><div><Eyebrow light>LET'S GET STARTED</Eyebrow><h2>Let's build a stronger<br />people function.</h2><p>Tell us what your business needs. We'll start with a conversation.</p></div><Link className="button button--light" to="/contact">Talk to our team <IconArrowUpRight size={19}/></Link></div></section>;
 }
 
 function ServiceGrid() {
   return <div className="service-grid">{services.map((service, i) => {
     const Icon = service.icon;
-    return <article className="service-card" key={service.title}>
+    return <article className="service-card" key={service.title} data-reveal>
       <div className="service-card-top"><span className="service-icon"><Icon size={27} stroke={1.65}/></span><span className="service-number">0{i + 1}</span></div>
       <h3>{service.title}</h3><p>{service.description}</p><span className="service-detail">{service.detail}</span>
     </article>;
@@ -137,7 +139,7 @@ function ServiceGrid() {
 
 function Home() {
   return <>
-    <section className="hero"><div className="shell hero-layout"><div className="hero-content">
+    <section className="hero"><div className="shell hero-layout"><div className="hero-content" data-enter="group">
       <Eyebrow>HR CONSULTING · PEOPLE OPERATIONS · TECHNOLOGY</Eyebrow>
       <h1>Build a better<br/>business around<br/><em>your people.</em></h1>
       <p>Rashri HR brings together hands-on human resources expertise and technology to help businesses hire thoughtfully, operate confidently and grow sustainably.</p>
@@ -145,19 +147,19 @@ function Home() {
       <div className="hero-proof"><span><IconCheck size={16}/> Tailored to your business</span><span><IconCheck size={16}/> Built around people</span></div>
     </div><HeroArt /></div></section>
     <div className="signature-strip"><div className="shell signature-inner"><div><IconBuilding size={25} stroke={1.5}/><strong>Consulting</strong><small>Expert guidance</small></div><div><IconUsersGroup size={25} stroke={1.5}/><strong>People operations</strong><small>Everyday support</small></div><div><IconDeviceDesktop size={25} stroke={1.5}/><strong>Technology</strong><small>Connected workflows</small></div></div></div>
-    <section className="section services-section"><div className="shell"><div className="section-intro"><div><Eyebrow>OUR EXPERTISE</Eyebrow><h2>HR support across<br/>the employee lifecycle.</h2></div><p>From finding the right people to building the processes that help them thrive, we bring the right mix of expertise to your organization.</p></div><ServiceGrid/><div className="section-bottom"><Link className="text-link" to="/services">Discover all our services <IconArrowRight size={18}/></Link></div></div></section>
-    <section className="section philosophy"><div className="shell philosophy-layout"><div><Eyebrow>WHY RASHRI</Eyebrow><h2>Expertise that feels<br/>like an extension<br/>of your team.</h2><Link className="text-link" to="/about">Get to know us <IconArrowRight size={18}/></Link></div><div className="principles">{[
+    <section className="section services-section"><div className="shell"><div className="section-intro" data-reveal><div><Eyebrow>OUR EXPERTISE</Eyebrow><h2>HR support across<br/>the employee lifecycle.</h2></div><p>From finding the right people to building the processes that help them thrive, we bring the right mix of expertise to your organization.</p></div><ServiceGrid/><div className="section-bottom"><Link className="text-link" to="/services">Discover all our services <IconArrowRight size={18}/></Link></div></div></section>
+    <section className="section philosophy"><div className="shell philosophy-layout"><div data-reveal><Eyebrow>WHY RASHRI</Eyebrow><h2>Expertise that feels<br/>like an extension<br/>of your team.</h2><Link className="text-link" to="/about">Get to know us <IconArrowRight size={18}/></Link></div><div className="principles">{[
       ["01","People-centric","Practical solutions rooted in the needs of your employees, your culture and your business goals."],
       ["02","Operational clarity","An emphasis on consistent processes, documentation and sound HR practices."],
       ["03","Technology-enabled","A thoughtful approach to digital tools that reduce manual work and improve visibility."],
-    ].map(([n,t,d])=><article key={n}><span>{n}</span><div><h3>{t}</h3><p>{d}</p></div></article>)}</div></div></section>
-    <section className="section technology-section"><div className="shell tech-panel"><div><Eyebrow light>OUR TECHNOLOGY INITIATIVE</Eyebrow><h2>Introducing <span>FORA HR.</span></h2><p>Explore our vision for connected HR workflows, helping organizations simplify the work behind people management.</p><Link className="button button--light" to="/fora-hr">Explore FORA HR <IconArrowUpRight size={18}/></Link></div><div className="tech-visual" aria-hidden="true"><div className="tech-top"><span className="tech-badge">F</span><div><strong>FORA HR</strong><small>Connected people operations</small></div><i/></div><div className="tech-lines">{["Hiring & onboarding","Leave & attendance","Payroll & compliance"].map((v,i)=><div key={v}><span className="tech-line-icon">{i===0?<IconUsersGroup/>:i===1?<IconClipboardCheck/>:<IconShieldCheck/>}</span><span>{v}</span><IconArrowUpRight size={16}/></div>)}</div><div className="tech-foot"><span>ONE CONNECTED VISION</span><span>Illustrative concept</span></div></div></div></section>
+    ].map(([n,t,d])=><article key={n} data-reveal><span>{n}</span><div><h3>{t}</h3><p>{d}</p></div></article>)}</div></div></section>
+    <section className="section technology-section"><div className="shell tech-panel" data-reveal><div><Eyebrow light>OUR TECHNOLOGY INITIATIVE</Eyebrow><h2>Introducing <span>FORA HR.</span></h2><p>Explore our vision for connected HR workflows, helping organizations simplify the work behind people management.</p><Link className="button button--light" to="/fora-hr">Explore FORA HR <IconArrowUpRight size={18}/></Link></div><div className="tech-visual" aria-hidden="true"><div className="tech-top"><span className="tech-badge">F</span><div><strong>FORA HR</strong><small>Connected people operations</small></div><i/></div><div className="tech-lines">{["Hiring & onboarding","Leave & attendance","Payroll & compliance"].map((v,i)=><div key={v}><span className="tech-line-icon">{i===0?<IconUsersGroup/>:i===1?<IconClipboardCheck/>:<IconShieldCheck/>}</span><span>{v}</span><IconArrowUpRight size={16}/></div>)}</div><div className="tech-foot"><span>ONE CONNECTED VISION</span><span>Illustrative concept</span></div></div></div></section>
     <CTABand/>
   </>;
 }
 
 function PageHero({ label, title, description }: { label: string; title: string; description: string }) {
-  return <section className="page-hero"><div className="shell"><div className="breadcrumb"><Link to="/">Home</Link><span>/</span><span>{label}</span></div><Eyebrow>{label.toUpperCase()}</Eyebrow><h1>{title}</h1><p>{description}</p></div></section>;
+  return <section className="page-hero"><div className="shell" data-enter="group"><div className="breadcrumb"><Link to="/">Home</Link><span>/</span><span>{label}</span></div><Eyebrow>{label.toUpperCase()}</Eyebrow><h1>{title}</h1><p>{description}</p></div></section>;
 }
 
 function Services() {
@@ -166,15 +168,15 @@ function Services() {
 
 function About({ founder = false, team = false }: { founder?: boolean; team?: boolean }) {
   return <><PageHero label={founder ? "Our founder" : team ? "Our team" : "About us"} title={founder ? "Meet the expertise behind Rashri." : team ? "A culture built around people." : "Human resources. Human at heart."} description="Rashri HR Consultancy and Services Pvt. Ltd. was founded to help organizations navigate HR with precision, technology and a people-centric approach."/>
-    <section className="section"><div className="shell about-layout"><div className="founder-panel"><Eyebrow light>LEADERSHIP</Eyebrow><div className="initials" aria-hidden="true">AG</div><h2>Anusha Ganapathy</h2><p>Founder · HR professional</p><span>15+ years of HR experience</span></div><div className="about-copy"><Eyebrow>OUR FOUNDER</Eyebrow><h2>Grounded in real HR experience.</h2><p>Anusha Ganapathy brings over 15 years of experience across multinational firms and startups, with expertise in talent acquisition, people management, payroll design, HR policies and compliance.</p><p>Her approach combines strategic thinking with hands-on HR experience to help businesses create productive, compliant and people-focused workplaces.</p><Link className="text-link" to="/careers">Explore career opportunities <IconArrowRight size={18}/></Link></div></div></section><CTABand/></>;
+    <section className="section"><div className="shell about-layout"><div className="founder-panel" data-reveal><Eyebrow light>LEADERSHIP</Eyebrow><div className="initials" aria-hidden="true">AG</div><h2>Anusha Ganapathy</h2><p>Founder · HR professional</p><span>15+ years of HR experience</span></div><div className="about-copy" data-reveal><Eyebrow>OUR FOUNDER</Eyebrow><h2>Grounded in real HR experience.</h2><p>Anusha Ganapathy brings over 15 years of experience across multinational firms and startups, with expertise in talent acquisition, people management, payroll design, HR policies and compliance.</p><p>Her approach combines strategic thinking with hands-on HR experience to help businesses create productive, compliant and people-focused workplaces.</p><Link className="text-link" to="/careers">Explore career opportunities <IconArrowRight size={18}/></Link></div></div></section><CTABand/></>;
 }
 
 function Technology() {
-  return <><PageHero label="Technology" title="A more connected approach to HR." description="FORA HR is our technology initiative for simplifying workforce management and helping businesses connect HR workflows."/><section className="section"><div className="shell about-layout"><div className="founder-panel tech-lead"><Eyebrow light>FORA HR</Eyebrow><IconDeviceDesktop size={84} stroke={1.2}/><h2>People management, connected.</h2><p>Explore our technology vision.</p></div><div className="about-copy"><Eyebrow>OUR VISION</Eyebrow><h2>Less manual work. More human focus.</h2><p>Our ambition is to make HR easier to manage, from recruitment and onboarding to attendance, payroll and compliance workflows.</p><p>Visit the FORA HR website for the latest information on the platform and its capabilities.</p><a className="button" href="https://www.forahr.com" target="_blank" rel="noreferrer">Visit FORA HR <IconArrowUpRight size={18}/></a></div></div></section><CTABand/></>;
+  return <><PageHero label="Technology" title="A more connected approach to HR." description="FORA HR is our technology initiative for simplifying workforce management and helping businesses connect HR workflows."/><section className="section"><div className="shell about-layout"><div className="founder-panel tech-lead" data-reveal><Eyebrow light>FORA HR</Eyebrow><IconDeviceDesktop size={84} stroke={1.2}/><h2>People management, connected.</h2><p>Explore our technology vision.</p></div><div className="about-copy" data-reveal><Eyebrow>OUR VISION</Eyebrow><h2>Less manual work. More human focus.</h2><p>Our ambition is to make HR easier to manage, from recruitment and onboarding to attendance, payroll and compliance workflows.</p><p>Visit the FORA HR website for the latest information on the platform and its capabilities.</p><a className="button" href="https://www.forahr.com" target="_blank" rel="noreferrer">Visit FORA HR <IconArrowUpRight size={18}/></a></div></div></section><CTABand/></>;
 }
 
 function Careers() {
-  return <><PageHero label="Careers" title="Do meaningful work with people." description="We're interested in connecting with HR professionals and technologists who are passionate about building better workplaces."/><section className="section"><div className="shell about-layout"><div className="about-copy"><Eyebrow>WORK WITH US</Eyebrow><h2>Introduce yourself.</h2><p>Share your experience, what you're looking for and how you could contribute to Rashri HR.</p><p>Use the email link to send your CV directly. Please attach your resume in your email app before sending.</p><a className="button" href={`mailto:${emailAddress}?subject=Careers%20at%20Rashri%20HR`}>Email your CV <IconMail size={18}/></a></div><div className="founder-panel careers-panel"><Eyebrow light>OUR PEOPLE</Eyebrow><IconUsersGroup size={84} stroke={1.2}/><h2>Curiosity. Expertise. Integrity.</h2><p>Help us shape people-focused workplaces.</p></div></div></section></>;
+  return <><PageHero label="Careers" title="Do meaningful work with people." description="We're interested in connecting with HR professionals and technologists who are passionate about building better workplaces."/><section className="section"><div className="shell about-layout"><div className="about-copy" data-reveal><Eyebrow>WORK WITH US</Eyebrow><h2>Introduce yourself.</h2><p>Share your experience, what you're looking for and how you could contribute to Rashri HR.</p><p>Use the email link to send your CV directly. Please attach your resume in your email app before sending.</p><a className="button" href={`mailto:${emailAddress}?subject=Careers%20at%20Rashri%20HR`}>Email your CV <IconMail size={18}/></a></div><div className="founder-panel careers-panel" data-reveal><Eyebrow light>OUR PEOPLE</Eyebrow><IconUsersGroup size={84} stroke={1.2}/><h2>Curiosity. Expertise. Integrity.</h2><p>Help us shape people-focused workplaces.</p></div></div></section></>;
 }
 
 function Contact() {
@@ -199,10 +201,10 @@ function Contact() {
     finally { setSubmitting(false); }
   }
   return <><PageHero label="Contact" title="Let's talk about your people." description="Whether you need recruitment, HR operations, payroll or guidance on technology, tell us what you have in mind."/>
-    <section className="section contact-section"><div className="shell contact-layout"><div className="about-copy"><Eyebrow>REACH OUT</Eyebrow><h2>Every partnership starts with a conversation.</h2><p>Send us a message about your requirements and how Rashri HR can support your organization.</p><a className="contact-email" href={`mailto:${emailAddress}`}><IconMail size={24}/><span><small>EMAIL OUR TEAM</small><strong>{emailAddress}</strong></span><IconArrowUpRight size={19}/></a></div>
-    <div className="contact-card"><h2>Send a message</h2><p>All fields are required.</p>
+    <section className="section contact-section"><div className="shell contact-layout"><div className="about-copy" data-reveal><Eyebrow>REACH OUT</Eyebrow><h2>Every partnership starts with a conversation.</h2><p>Send us a message about your requirements and how Rashri HR can support your organization.</p><a className="contact-email" href={`mailto:${emailAddress}`}><IconMail size={24}/><span><small>EMAIL OUR TEAM</small><strong>{emailAddress}</strong></span><IconArrowUpRight size={19}/></a></div>
+    <div className="contact-card" data-reveal><h2>Send a message</h2><p>All fields are required.</p>
     {status && <div className={`form-status ${status.success ? "form-status--success" : "form-status--error"}`} role={status.success ? "status" : "alert"}>{status.message}</div>}
-    <form onSubmit={submit}><label htmlFor="contact-name">Full name</label><input id="contact-name" name="name" autoComplete="name" placeholder="Your name" maxLength={120} required/><label htmlFor="contact-email">Work email</label><input id="contact-email" name="email" type="email" autoComplete="email" placeholder="you@company.com" maxLength={254} required/><label htmlFor="contact-message">How can we help?</label><textarea id="contact-message" name="message" rows={5} maxLength={5000} placeholder="Tell us a little about your requirements…" required/><button className="button form-button" type="submit" disabled={submitting}>{submitting ? "Sending…" : "Send message"}<IconArrowUpRight size={18}/></button></form></div></div></section></>;
+    <form onSubmit={submit} aria-busy={submitting}><label htmlFor="contact-name">Full name</label><input id="contact-name" name="name" autoComplete="name" placeholder="Your name" maxLength={120} required/><label htmlFor="contact-email">Work email</label><input id="contact-email" name="email" type="email" autoComplete="email" placeholder="you@company.com" maxLength={254} required/><label htmlFor="contact-message">How can we help?</label><textarea id="contact-message" name="message" rows={5} maxLength={5000} placeholder="Tell us a little about your requirements…" required/><button className="button form-button" type="submit" disabled={submitting}>{submitting ? "Sending…" : "Send message"}<IconArrowUpRight size={18}/></button></form></div></div></section></>;
 }
 
 function NotFound() {
@@ -216,5 +218,5 @@ function ScrollToTop() {
 }
 
 export default function App() {
-  return <><a className="skip-link" href="#main-content">Skip to content</a><ScrollToTop/><Header/><main id="main-content"><Routes><Route path="/" element={<Home/>}/><Route path="/about" element={<About/>}/><Route path="/about-owner" element={<About founder/>}/><Route path="/team" element={<About team/>}/><Route path="/services" element={<Services/>}/><Route path="/fora-hr" element={<Technology/>}/><Route path="/careers" element={<Careers/>}/><Route path="/contact" element={<Contact/>}/><Route path="*" element={<NotFound/>}/></Routes></main><Footer/></>;
+  return <><a className="skip-link" href="#main-content">Skip to content</a><ScrollToTop/><MotionSystem/><Header/><main id="main-content"><Routes><Route path="/" element={<Home/>}/><Route path="/about" element={<About/>}/><Route path="/about-owner" element={<About founder/>}/><Route path="/team" element={<About team/>}/><Route path="/services" element={<Services/>}/><Route path="/fora-hr" element={<Technology/>}/><Route path="/careers" element={<Careers/>}/><Route path="/contact" element={<Contact/>}/><Route path="*" element={<NotFound/>}/></Routes></main><Footer/></>;
 }
