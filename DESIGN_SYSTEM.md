@@ -14,7 +14,7 @@ The marketing site uses a responsive editorial design with a single brand accent
 - Display: 3.3–5.15rem desktop, responsive down to 2.6rem.
 - Page title: 2.75–4.5rem; section title: 2.15–3.4rem; card title: 1.2–1.45rem.
 - Lead: 1.125rem; body: 1rem; supporting text: .875rem; caption: .75rem; label: .6875rem.
-- The headline, explanatory copy and single primary CTA establish the hierarchy; secondary actions are text links.
+- The headline, explanatory copy and single primary CTA establish the hierarchy; secondary actions are text links. Editorial headings use modest tracking and explicit word spacing; line breaks preserve whitespace in the underlying text.
 
 ## Color
 - Brand accent: Rashri red (#AC2938), with darker and softer tonal variants.
@@ -29,4 +29,4 @@ The marketing site uses a responsive editorial design with a single brand accent
 - Reduced-motion preference removes reveal movement and hero parallax; content stays visible. Keyboard focus reveals pending elements.
 
 ## Review checklist
-Confirm direct routes, desktop/tablet/mobile grid, scroll progress, staged reveals, hover/focus states, mobile menu and a synthetic preview enquiry. Preview never sends real email. Production credentials must stay in server-side environment variables.
+Confirm direct routes, desktop/tablet/mobile grid, scroll progress, staged reveals, hover/focus states, mobile menu and a synthetic preview enquiry. Preview never sends real email. Production credentials must stay in server-side environment variables. Production enquiries are addressed to Anusha.ganapathy@rashri-hr.com; SMTP authentication remains separate.

@@ -9,7 +9,7 @@ export default function Footer() {
             © {new Date().getFullYear()} Rashri HR Consultancy & Services Pvt. Ltd. All rights reserved.
           </Text>
           <Text size="sm" c="dimmed" data-aos="fade-left" data-aos-delay="100">
-            Contact: <a href="mailto:anusha.ganapathy@forahr.com">anusha.ganapathy@rashri-hr.com</a> |{" "}
+            Contact: <a href="mailto:Anusha.ganapathy@rashri-hr.com">Anusha.ganapathy@rashri-hr.com</a> |{" "}
             <a href="https://www.forahr.com" target="_blank" rel="noopener noreferrer">www.forahr.com</a>
           </Text>
         </Group>

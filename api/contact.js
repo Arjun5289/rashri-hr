@@ -41,6 +41,7 @@ export default async function handler(req, res) {
   // credentials have been inherited from the project.
   const isProduction = process.env.VERCEL_ENV === "production";
   const user = isProduction ? process.env.GMAIL_USER : "preview@example.invalid";
+  const recipient = isProduction ? "Anusha.ganapathy@rashri-hr.com" : user;
   const password = process.env.GMAIL_PASSWORD;
   if (isProduction && (!user || !password)) {
     console.error("Contact mail configuration is missing.");
@@ -55,7 +56,7 @@ export default async function handler(req, res) {
     );
     const result = await transporter.sendMail({
       from: user,
-      to: user,
+      to: recipient,
       replyTo: email,
       subject: `New Contact Form Submission from ${name}`,
       text: `Name: ${name}\nEmail: ${email}\nMessage:\n${message}`,

@@ -67,10 +67,10 @@ test("production sends from the authorized mailbox and uses visitor as Reply-To 
     assert.equal(options.auth.user, "mailbox@example.invalid");
     return { sendMail: async (mail) => {
       assert.equal(mail.from, "mailbox@example.invalid");
-      assert.equal(mail.to, "mailbox@example.invalid");
+      assert.equal(mail.to, "Anusha.ganapathy@rashri-hr.com");
       assert.equal(mail.replyTo, enquiry.email);
       assert.ok(mail.text.includes(enquiry.message));
-      return { accepted: ["mailbox@example.invalid"] };
+      return { accepted: ["Anusha.ganapathy@rashri-hr.com"] };
     }};
   });
   const r = await invoke("POST", enquiry);

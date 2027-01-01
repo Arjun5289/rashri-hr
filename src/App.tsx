@@ -10,7 +10,7 @@ import logo from "./assets/rashri-logo.png";
 import MotionSystem from "./MotionSystem";
 import "./premium.css";
 
-const emailAddress = "anusha.ganapathy@forahr.com";
+const emailAddress = "Anusha.ganapathy@rashri-hr.com";
 
 const services = [
   { icon: IconUsersGroup, title: "Talent acquisition", description: "Find the right people for permanent, contract and temporary roles, with recruitment support aligned to your business needs.", detail: "Recruitment · staffing · RPO" },
@@ -124,7 +124,7 @@ function HeroArt() {
 }
 
 function CTABand() {
-  return <section className="cta-section"><div className="shell cta-inner" data-reveal><div><Eyebrow light>LET'S GET STARTED</Eyebrow><h2>Let's build a stronger<br />people function.</h2><p>Tell us what your business needs. We'll start with a conversation.</p></div><Link className="button button--light" to="/contact">Talk to our team <IconArrowUpRight size={19}/></Link></div></section>;
+  return <section className="cta-section"><div className="shell cta-inner" data-reveal><div><Eyebrow light>LET'S GET STARTED</Eyebrow><h2>Let's build a stronger<br />{" "}people function.</h2><p>Tell us what your business needs. We'll start with a conversation.</p></div><Link className="button button--light" to="/contact">Talk to our team <IconArrowUpRight size={19}/></Link></div></section>;
 }
 
 function ServiceGrid() {
@@ -141,14 +141,14 @@ function Home() {
   return <>
     <section className="hero"><div className="shell hero-layout"><div className="hero-content" data-enter="group">
       <Eyebrow>HR CONSULTING · PEOPLE OPERATIONS · TECHNOLOGY</Eyebrow>
-      <h1>Build a better<br/>business around<br/><em>your people.</em></h1>
+      <h1>Build a better<br/>{" "}business around<br/>{" "}<em>your people.</em></h1>
       <p>Rashri HR brings together hands-on human resources expertise and technology to help businesses hire thoughtfully, operate confidently and grow sustainably.</p>
       <div className="hero-actions"><Link className="button" to="/contact">Talk to our team <IconArrowUpRight size={18}/></Link><Link className="text-link" to="/services">Explore services <IconArrowRight size={18}/></Link></div>
       <div className="hero-proof"><span><IconCheck size={16}/> Tailored to your business</span><span><IconCheck size={16}/> Built around people</span></div>
     </div><HeroArt /></div></section>
     <div className="signature-strip"><div className="shell signature-inner"><div><IconBuilding size={25} stroke={1.5}/><strong>Consulting</strong><small>Expert guidance</small></div><div><IconUsersGroup size={25} stroke={1.5}/><strong>People operations</strong><small>Everyday support</small></div><div><IconDeviceDesktop size={25} stroke={1.5}/><strong>Technology</strong><small>Connected workflows</small></div></div></div>
-    <section className="section services-section"><div className="shell"><div className="section-intro" data-reveal><div><Eyebrow>OUR EXPERTISE</Eyebrow><h2>HR support across<br/>the employee lifecycle.</h2></div><p>From finding the right people to building the processes that help them thrive, we bring the right mix of expertise to your organization.</p></div><ServiceGrid/><div className="section-bottom"><Link className="text-link" to="/services">Discover all our services <IconArrowRight size={18}/></Link></div></div></section>
-    <section className="section philosophy"><div className="shell philosophy-layout"><div data-reveal><Eyebrow>WHY RASHRI</Eyebrow><h2>Expertise that feels<br/>like an extension<br/>of your team.</h2><Link className="text-link" to="/about">Get to know us <IconArrowRight size={18}/></Link></div><div className="principles">{[
+    <section className="section services-section"><div className="shell"><div className="section-intro" data-reveal><div><Eyebrow>OUR EXPERTISE</Eyebrow><h2>HR support across<br/>{" "}the employee lifecycle.</h2></div><p>From finding the right people to building the processes that help them thrive, we bring the right mix of expertise to your organization.</p></div><ServiceGrid/><div className="section-bottom"><Link className="text-link" to="/services">Discover all our services <IconArrowRight size={18}/></Link></div></div></section>
+    <section className="section philosophy"><div className="shell philosophy-layout"><div data-reveal><Eyebrow>WHY RASHRI</Eyebrow><h2>Expertise that feels<br/>{" "}like an extension<br/>{" "}of your team.</h2><Link className="text-link" to="/about">Get to know us <IconArrowRight size={18}/></Link></div><div className="principles">{[
       ["01","People-centric","Practical solutions rooted in the needs of your employees, your culture and your business goals."],
       ["02","Operational clarity","An emphasis on consistent processes, documentation and sound HR practices."],
       ["03","Technology-enabled","A thoughtful approach to digital tools that reduce manual work and improve visibility."],
