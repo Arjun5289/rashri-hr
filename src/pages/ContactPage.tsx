@@ -11,16 +11,19 @@ import {
 } from "@mantine/core";
 
 const ContactPage = () => {
-  const [name, setName] = useState(""); 
-  const [email, setEmail] = useState(""); 
-  const [message, setMessage] = useState(""); 
+  const [name, setName] = useState("");
+  const [email, setEmail] = useState("");
+  const [message, setMessage] = useState("");
+  const [submitting, setSubmitting] = useState(false);
   const [status, setStatus] = useState<{ error?: string; success?: string }>(
     {}
   );
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
-    setStatus({}); // Reset status
+    if (submitting) return;
+    setSubmitting(true);
+    setStatus({});
     try {
       const response = await fetch("/api/contact", {
         method: "POST",
@@ -29,18 +32,20 @@ const ContactPage = () => {
         }, 
         body: JSON.stringify({ name, email, message }),
       });
-      const result = await response.json();
+      const result = await response.json().catch(() => ({}));
 
-      if (response.ok) {
-        setStatus({ success: result.message }); 
+      if (response.ok && typeof result.message === "string") {
+        setStatus({ success: result.message });
         setName("");
         setEmail("");
         setMessage("");
       } else {
-        setStatus({ error: result.error || "Something went wrong" }); 
+        setStatus({ error: typeof result.error === "string" ? result.error : "Something went wrong" });
       }
-    } catch (error) {
-      setStatus({ error: "Unable to send message. Try again later." }); 
+    } catch {
+      setStatus({ error: "Unable to send message. Try again later." });
+    } finally {
+      setSubmitting(false);
     }
   };
 
@@ -72,6 +77,7 @@ const ContactPage = () => {
           <Stack gap="md">
             <TextInput
               required
+              maxLength={120}
               label="Name"
               value={name}
               onChange={(e) => setName(e.currentTarget.value)}
@@ -79,6 +85,7 @@ const ContactPage = () => {
             />
             <TextInput
               required
+              maxLength={254}
               label="Email"
               value={email}
               onChange={(e) => setEmail(e.currentTarget.value)}
@@ -87,6 +94,7 @@ const ContactPage = () => {
             />
             <Textarea
               required
+              maxLength={5000}
               label="Message"
               value={message}
               onChange={(e) => setMessage(e.currentTarget.value)}
@@ -100,6 +108,7 @@ const ContactPage = () => {
               color="blue"
               fullWidth
               type="submit"
+              loading={submitting}
               style={{
                 backgroundColor: "#1E40AF",
                 transition: "background-color 0.3s",
